@@ -14,3 +14,47 @@
                 -   `select` utilizes the `$PS3` environmental variable
                     -   We can then manipulate that value to our desired state
                         -   `PS3=@xxx||::::::::::::>`
+
+-   More Graphical
+    -   `dialog` makes dialog boxes
+        -   May not be installed
+    -   LOOK HERE FIRST: `dialog_widgets.txt`
+        -   Widgets: General
+            -   FORMAT: `dialog --widget parameters`
+            -   Output is captured in 2 ways
+                -   STDERR
+                -   Exit Codes
+                    -   Y/N = exit code 0/1
+                    -   OK/Cancel = exit code 0/1
+        -   Widgets: `msgbox`
+            -   FORMAT: `dialog --msgbox text height width`
+            -   EXAMPLE: `dialog --msgbox "Testing" 5 30`
+            -   If terminal supports mouse events you can click
+        -   Widgets: `title`
+            -   Adds a title to your widget boxes
+            -   EXAMPLE: `dialog --title "Test Box" --msgbox "Testing" 5 30`
+        -   Widgets: `yesno`
+            -   EXAMPLE: `dialog --yesno "Have exyou yet stopped stealing?" 10 25`
+        -   Widgets: `inputbox`
+            -   EXAMPLE: `dialog --inputbox "What is your name?" 10 25 2>file1`
+            -   `inputbox` sends the entered text to STDERR
+                -   That's why the redirection to a file, if you want to grab it later
+                -   You can then use command substitution to send that value
+                -   Then use that value in a variable in a script
+        -   Widgets: `textbox`
+            -   EXAMPLE: `dialog --textbox /etc/passwd 20 100`
+            -   Use arrow keys for up/down/left/right
+            -   Use enter/space for EXIT
+            -   Click options also available
+        -   Widgets: `menu`
+            -   EXAMPLE: `dialog --menu "My Menu" 20 30 5 1 "Disk" 2 "IP" 2>test.txt`
+            -   FORMAT: `--menu "Title" height width #ofAllowedItems ItemTag# "Item"`
+                -   ItemTag# = 1,2,3,4 etc...
+                -   After each ItemTag# you will have an "Item" labeled how you wish
+        -   Widgets: `fselect`
+            -   EXAMPLE: `dialog --fselect /home/dlowrie/ 20 100 2>test.txt`
+-   Graphical Windows
+    -   kdialog
+    -   gdialog
+    -   zenity
+        -   EXAMPLE: `zenscript.sh`
