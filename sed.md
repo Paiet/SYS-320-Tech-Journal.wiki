@@ -39,3 +39,34 @@ sed
                 -   vs.
                 -   EXAMPLE: `sed 's!/bin/bash!/bin/zsh!' /etc/passwd` (!!!!!)
                 -   EXAMPLE: `sed 's,/bin/bash,/bin/zsh,' /etc/passwd` (commas)
+Intro to sed Pt.2
+-----------------
+
+-   `sed` Addresses
+    -   Allows you to...
+        -   Reference a numeric line or range of lines
+        -   Single Line Reference
+            -   EXAMPLE: `sed '2s/what/who/' ttls.txt`
+        -   Line Range Reference
+            -   EXAMPLE: `sed '2,3s/w/v/' ttls.txt`
+        -   Start substitution at specific line #, then continue through all lines after
+            -   EXAMPLE: `sed '2,$s/w/v/' ttls.txt`
+        -   Using a string pattern as a line reference
+            -   EXAMPLE: `sed '/world/s/the/this/' ttls.txt`
+                -   Notice that only the line with the word "world" switched "the" for "this"
+-   Grouping Commands with {}
+    -   Grouping is used to pass multiple commands to single lines
+    -   ```
+        $ sed '2{
+          > s/wonder/ponder/
+          > s/what/who/
+          > }' ttls.txt
+
+        ```
+
+-   Delete lines
+    -   `sed 'd' ttls.txt` (Deletes all lines)
+    -   `sed '4d' ttls.txt` (Delete line 4)
+    -   `sed '3,4d' ttls.txt` (Delete range of lines)
+    -   `sed '4,$d' ttls.txt` (Delete from line 4 to end of file)
+    -   `sed '/world/d' ttls.txt` (Delete line with matching string pattern)
