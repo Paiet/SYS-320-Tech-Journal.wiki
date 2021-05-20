@@ -1,0 +1,41 @@
+-   What is RegEx?
+    -   Pattern matching using special engines and characters
+-   RegEx types
+    -   Basic Regular Expression (BRE)
+    -   Extended Regular Expression (ERE)
+-   RegEx patterns
+    -   Case sensitive
+    -   Text-for-text comparison
+        -   `echo "shell scripting is fun" | sed -n '/shell/p'` (WORKS)
+        -   `echo "shell scripting is fun" | sed -n '/ell scr/p'` (WORKS)
+        -   `echo "Shell scripting is fun" | sed -n '/shell/p'` (FAILS)
+-   BRE: RegEx Special Characters
+    -   `regex_special_chars.txt`
+    -   Escape Character\
+    -   Anchors
+        -   ^pattern
+            -   Match pattern at beginning of line
+        -   pattern$
+            -   Match pattern at end of line
+        -   ^pattern$
+            -   Match line that begin and end with specified pattern
+                -   `sed -n '/^Authorization: FAILED$/p' file1.txt`
+                    -   Looks for lines that only contain the pattern "Authorization: FAILED"
+                -   `sed '/^$/d' file1.txt`
+                    -   Deletes empty lines
+    -   BRE: dot(.) Character
+        -   Matches any single character except newline
+            -   `sed -n '/.ing/p' file1.txt`
+                -   Matches lines with ring, sing, wring, fishing, etc
+            -   There must be a character to the left of the dot(.)
+                -   Even if it is a whitespace
+
+    -   BRE: Character Classes
+        -   A user-defined selection of characters for the purpose of RegEx matching
+        -   Characters are bounded by []
+            -   EXAMPLE: `sed -n '/l[eiou]ft/p' file1.txt`
+            -   EXAMPLE: `sed -i 's/[nN][oO][wW]/presently/g' file1.txt`
+            -   EXAMPLE: `sed -n '/[23][0189]/p' file1.txt`
+                -   Looking for numbers 28-31
+                -   Show the list first
+                -   If numbers 20 and 21 were in the list, sed would return as well
