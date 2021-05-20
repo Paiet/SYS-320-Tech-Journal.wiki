@@ -1,3 +1,66 @@
+Functions
+---------
+
+-   Functions
+    -   Repeated code can be reduced to a function
+    -   Libraries of reusable code
+
+    ```
+    function_name() {
+      code
+    }
+
+    ```
+
+    or
+
+    ```
+    function function_name {
+      code
+    }
+
+    ```
+
+    -   Function names must be unique
+    -   Functions can't be used before they are defined
+        -   This is why you see most functions at the top of scripts
+    -   EXAMPLE: `func_basic.sh`
+    -   Reusing function names
+        -   Works like a variable name
+            -   You reassign what the function does if you reuse the name
+            -   EXAMPLE: `func_sameName.sh`
+    -   Returning a Value
+        -   EXAMPLE: `func_return.sh`
+        -   `return` command
+            -   Follows the *exit status* rules
+                -   0-255 UNCOMMENT LINE
+                -   Grab *exit status* as soon as function ends...OR ELSE!!!!
+                    -   UNCOMMENT LINE
+    -   Function output as *exit status*
+        -   EXAMPLE: `func_output.sh`
+            -   Break script
+                -   `sudo chown root:root outputFun2.txt`
+                -   Rerun script and see error
+    -   Using Variables in Functions
+        -   Global
+            -   Seen by the entire script
+                -   Functions can use them too
+                -   Careful using global vars in functions
+                    -   The function can change the value of the global var
+                    -   EXAMPLE: `func_globalVar.sh`
+        -   Local
+            -   Uses the `local` keyword
+            -   EXAMPLE: `func_localVar.sh`
+    -   Creating a Library
+        -   File(s) that contain functions
+        -   Can be called from the command line
+            -   But then only that shell can use them
+        -   Can be called by the library(file) name in any script
+            -   Gotta use the `source` command
+                -   `source ./library_file`
+                -   `. ./library_file`
+                -   EXAMPLE: `func_sysAdminLib.sh`
+
 sed
 ---
 
