@@ -1,0 +1,16 @@
+-   Text based menus
+    -   `case` statements are great for this
+    -   Can also use `if-elif-else`
+        -   Create a simple menu system using CASE and READ
+            -   Add `menu()` function
+                -   `menu()` has 3 options
+                    -   1.  disk
+                    -   1.  ifconfig
+                    -   1.  calendar
+                    -   1.  exit
+        -   DEMO CASE and SELECT
+            -   EXAMPLE: `./select.sh`
+                -   Each select option defined gets attached number in menu format
+                -   `select` utilizes the `$PS3` environmental variable
+                    -   We can then manipulate that value to our desired state
+                        -   `PS3=@xxx||::::::::::::>`
